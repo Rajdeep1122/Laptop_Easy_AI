@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Sell Laptop</title>
+
+<style>
+
+body
+{
+    margin:0;
+
+    background:linear-gradient(
+        90deg,
+        #020617,
+        #071330,
+        #020617
+    );
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-family:Arial;
+
+    color:white;
+}
+
+.box
+{
+    width:600px;
+
+    background:#13203d;
+
+    padding:40px;
+
+    border-radius:22px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+
+h1
+{
+    text-align:center;
+
+    margin-bottom:35px;
+}
+
+input,
+textarea
+{
+    width:100%;
+
+    box-sizing:border-box;
+
+    padding:16px;
+
+    margin-bottom:18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#1e293b;
+
+    color:white;
+}
+
+input[type=file]
+{
+    padding:10px;
+}
+
+textarea
+{
+    height:120px;
+
+    resize:none;
+}
+
+button
+{
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+button:hover
+{
+    transform:scale(1.02);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<form
+method="POST"
+enctype="multipart/form-data"
+>
+
+{% csrf_token %}
+
+<h1>
+
+💻 Sell Your Laptop
+
+</h1>
+
+{% if message %}
+
+<div
+style="
+
+background:#14532d;
+
+padding:15px;
+
+border-radius:12px;
+
+margin-bottom:25px;
+
+text-align:center;
+
+"
+
+>
+
+{{ message }}
+
+</div>
+
+{% endif %}
+
+<input
+name="title"
+placeholder="Laptop Name"
+>
+
+
+<input
+name="price"
+placeholder="Price"
+>
+
+
+<input
+name="condition"
+placeholder="Condition"
+>
+
+
+<input
+name="seller_email"
+placeholder="Email"
+>
+
+
+<input
+type="file"
+name="image"
+>
+
+
+<textarea
+name="description"
+placeholder="Write description..."
+></textarea>
+
+
+<button>
+
+Submit Laptop
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

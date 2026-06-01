@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>LaptopEasy</title>
+
+<style>
+
+*
+{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body
+{
+background:#0f172a;
+color:white;
+}
+
+.header
+{
+text-align:center;
+padding:80px 20px;
+
+background:
+linear-gradient(
+135deg,
+#111827,
+#0f172a
+);
+}
+
+.header h1
+{
+font-size:70px;
+margin-bottom:15px;
+}
+
+.header p
+{
+color:#94a3b8;
+font-size:24px;
+margin-bottom:35px;
+}
+
+button
+{
+background:#2563eb;
+color:white;
+border:none;
+padding:18px 35px;
+border-radius:14px;
+font-size:20px;
+cursor:pointer;
+}
+
+button:hover
+{
+background:#1d4ed8;
+}
+
+.toolbar
+{
+margin-top:30px;
+display:flex;
+justify-content:center;
+}
+
+.toolbar form
+{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.toolbar input
+{
+width:350px;
+padding:18px;
+border:none;
+border-radius:14px;
+}
+
+.toolbar select
+{
+padding:18px;
+border:none;
+border-radius:14px;
+}
+
+.container
+{
+padding:60px;
+
+display:flex;
+
+justify-content:center;
+
+gap:40px;
+
+flex-wrap:wrap;
+
+align-items:flex-start;
+}
+
+.card-link
+{
+text-decoration:none;
+
+color:white;
+}
+
+.card
+{
+width:400px;
+
+background:#1e293b;
+
+border-radius:22px;
+
+overflow:hidden;
+
+box-shadow:
+0 20px 40px
+rgba(0,0,0,.4);
+
+transition:.3s;
+}
+
+.card:hover
+{
+transform:
+translateY(-10px);
+}
+
+.card img
+{
+width:100%;
+
+height:280px;
+
+object-fit:cover;
+
+display:block;
+}
+
+.content
+{
+padding:25px;
+}
+
+.price
+{
+color:#22c55e;
+
+font-size:34px;
+
+margin:15px 0;
+}
+
+.desc
+{
+color:#cbd5e1;
+
+line-height:1.8;
+
+margin-bottom:20px;
+}
+
+.condition
+{
+background:#14532d;
+
+color:#bbf7d0;
+
+display:inline-block;
+
+padding:10px;
+
+border-radius:10px;
+
+margin-bottom:20px;
+}
+
+.sold
+{
+background:#dc2626;
+
+padding:10px;
+
+display:inline-block;
+
+border-radius:10px;
+
+margin-bottom:20px;
+}
+
+.email
+{
+margin-top:15px;
+}
+
+.email a
+{
+color:#60a5fa;
+
+text-decoration:none;
+}
+
+.empty
+{
+width:100%;
+
+text-align:center;
+
+font-size:40px;
+
+color:#94a3b8;
+
+padding:100px;
+}
+
+.footer
+{
+background:black;
+
+margin-top:70px;
+
+text-align:center;
+
+padding:40px;
+
+color:#94a3b8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<div class="header">
+
+<h1>
+
+💻 LaptopEasy
+
+</h1>
+
+<p>
+
+Buy & Sell College Laptops Easily
+
+</p>
+
+
+<button
+onclick="window.location.href='/sell/'"
+>
+
++ Sell Your Laptop
+
+</button>
+
+
+
+<div class="toolbar">
+
+<form>
+
+<input
+type="text"
+name="search"
+value="{{ search }}"
+placeholder="Search Laptop..."
+>
+
+<select
+name="sort"
+onchange="this.form.submit()"
+>
+
+<option value="">
+Sort By Price
+</option>
+
+<option value="low">
+Low → High
+</option>
+
+<option value="high">
+High → Low
+</option>
+
+</select>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="container">
+
+{% for laptop in laptops %}
+
+<a
+href="/details/{{ laptop.id }}/"
+class="card-link"
+>
+
+<div class="card">
+
+<img src="{{ laptop.image.url }}">
+
+
+<div class="content">
+
+<h2>
+
+{{ laptop.title }}
+
+</h2>
+
+
+<div class="price">
+
+₹{{ laptop.price }}
+
+</div>
+
+
+<div class="desc">
+
+{{ laptop.description }}
+
+</div>
+
+
+<div class="condition">
+
+Condition:
+{{ laptop.condition }}
+
+</div>
+
+
+{% if laptop.sold %}
+
+<br>
+
+<div class="sold">
+
+SOLD
+
+</div>
+
+{% endif %}
+
+
+<div class="email">
+
+Contact Seller:
+
+<a href="mailto:{{ laptop.seller_email }}">
+
+{{ laptop.seller_email }}
+
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</a>
+
+
+{% empty %}
+
+<div class="empty">
+
+No laptops found 😔
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+
+
+<div class="footer">
+
+Built for College Students ❤️
+
+</div>
+
+
+</body>
+
+</html>
